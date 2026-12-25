@@ -5,6 +5,7 @@ WORKDIR /app
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY . ./
+COPY ./footballapiextract.py ./
+COPY ./loadapi.py ./
 
-CMD [ "python", "./footballapiextract.py" , "./load_data.py"]
+CMD [ "python", "./footballapiextract.py" && "./loadapi.py"]

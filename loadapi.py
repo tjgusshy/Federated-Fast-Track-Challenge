@@ -1,9 +1,10 @@
-from sqlalchemy import create_engine
-from sqlalchemy.engine import URL
 import os
 from pathlib import Path
+
 import pandas as pd
 from dotenv import load_dotenv
+from sqlalchemy import create_engine
+from sqlalchemy.engine import URL
 
 load_dotenv()
 
@@ -53,7 +54,7 @@ def get_connection():
 
 def load_fixtures():
     if not CSV_FILE.exists():
-        raise FileNotFoundError(f"CSV file not found: {CSV_FILE}")
+         raise FileNotFoundError(f"CSV file not found: {CSV_FILE}")
 
     fixtures = pd.read_csv(CSV_FILE)
 

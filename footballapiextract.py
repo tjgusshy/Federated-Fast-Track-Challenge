@@ -1,9 +1,9 @@
 import os
-import requests
+import time
+
 import pandas as pd
+import requests
 from dotenv import load_dotenv
-from sqlalchemy import create_engine
-from sqlalchemy.exc import SQLAlchemyError
 
 load_dotenv()
 
@@ -28,7 +28,7 @@ SEASONS = [2024]
 REQUEST_DELAY_SECONDS = 6
 MAX_RATE_LIMIT_RETRIES = 3
 
-api_key = os.getenv("API_FOOTBALL_KEY") or os.getenv("API_KEY")
+api_key =  os.getenv("API_KEY")
 
 if not api_key:
     raise RuntimeError(
