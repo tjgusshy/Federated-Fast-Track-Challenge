@@ -1,3 +1,5 @@
+
+##currently need to install psycopg2-binary for PostgreSQL connection
 FROM python:3.12-slim
 
 WORKDIR /app
